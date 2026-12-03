@@ -33,6 +33,10 @@ Couple things:
 - Import from a BrickEconomy CSV export so you don't have to type everything in again
 - Export anything to CSV
 
+## Web version (work in progress)
+
+There's also a browser version in the [`web`](web) folder: same features, same database, built with React and Node. It still only runs on your own computer. See [web/README.md](web/README.md) for how to start it.
+
 ## Running it from the code
 
 If you'd rather run it from source or mess with it:

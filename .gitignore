@@ -44,3 +44,8 @@ BrickLedger.exe
 build/
 dist/
 *.spec
+
+# Web app: dependencies, builds, and its private data folder.
+node_modules/
+web/server/data/
+*.tsbuildinfo
