@@ -23,7 +23,7 @@ You only have to do this once.
 1. **Install Node.** Grab the LTS version from [nodejs.org](https://nodejs.org) and run the installer with the default options. You need version 22.13 or newer.
 2. **Download BrickLedger.** Hit the button, then unzip it somewhere you'll remember, like your Documents folder.
 
-   <a href="https://github.com/HaydenLongerich/LegoCollection/releases/download/v2.0.0/BrickLedger-2.0.0-beta.zip"><img src="assets/download-button.png" alt="Download BrickLedger" width="460"></a>
+   <a href="https://github.com/HaydenLongerich/LegoCollection/releases/download/v2.0.0/BrickLedger-v2.0.0-beta.zip"><img src="assets/download-button.png" alt="Download BrickLedger" width="460"></a>
 
    Older versions are on the [releases page](https://github.com/HaydenLongerich/LegoCollection/releases).
 
