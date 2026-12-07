@@ -1,73 +1,60 @@
 # BrickLedger
 
-I got tired of tracking my LEGO in a spreadsheet so I made this. It keeps track of the sets I own, what I paid, what they're worth, and what I've sold. It's mostly built around my Speed Champions obsession but it works for any theme.
+BrickLedger keeps track of the LEGO sets I own, what I paid, what they're worth, and what I've sold. It runs in your browser and is built with React and Node.
 
-Everything stays on your own computer. No account, no cloud, nothing gets uploaded anywhere.
+It only runs on your own computer. Nothing goes online, there's no login, and it ignores anything that isn't coming from your own machine.
 
-## Just want to use it?
+## Getting it running
 
-<p align="center">
-  <a href="https://github.com/HaydenLongerich/LegoCollection/releases/download/v1.0.0/BrickLedger.exe">
-    <img src="assets/download-button.png" alt="Download BrickLedger.exe" width="460">
-  </a>
-</p>
-
-Hit the button, double click the exe, done. You don't need Python or anything else.
-
-Heads up, this is still a **beta**. It works fine for me but there might be some bugs, so back up your data now and then. If something breaks let me know in [issues](https://github.com/HaydenLongerich/LegoCollection/issues). Older and newer versions are on the [releases page](https://github.com/HaydenLongerich/LegoCollection/releases).
-
-Couple things:
-
-- Windows will probably throw a blue "Windows protected your PC" popup the first time because I'm not paying for a code signing certificate lol. Hit **More info** then **Run anyway**.
-- It takes a few seconds to open the first time.
-- If you want it on your taskbar, right click the exe > Show more options > Pin to taskbar.
-- Your stuff gets saved in `%LOCALAPPDATA%\BrickLedger` (paste that into File Explorer if you want to find it). Back that folder up if you care about your data. You can delete or move the exe whenever, your collection stays put.
-
-## What it does
-
-- Add sets by searching the built in catalogue (pretty much every LEGO set, works offline)
-- Track paid price, estimated value, condition, built/not built, keeping vs for sale
-- Log sales and it works out what you actually made
-- A gallery view of your collection with pictures, plus a Speed Champions completion tracker (6 stud, 8 stud and polybags) so you can see what you're missing
-- Separate lists for loose boxes and instruction manuals
-- Import from a BrickEconomy CSV export so you don't have to type everything in again
-- Export anything to CSV
-
-## Web version (work in progress)
-
-There's also a browser version in the [`web`](web) folder: same features, same database, built with React and Node. It still only runs on your own computer. See [web/README.md](web/README.md) for how to start it.
-
-## Running it from the code
-
-If you'd rather run it from source or mess with it:
+You'll need [Node](https://nodejs.org) 22.13 or newer. Then:
 
 ```powershell
 git clone https://github.com/HaydenLongerich/LegoCollection.git
 cd LegoCollection
-pip install -r requirements.txt
-python main.py
+npm install
+npm run dev
 ```
 
-You need Python 3.10+. If it complains about `init.tcl`, rerun the Python installer, pick Modify and tick "tcl/tk and IDLE".
+Open http://127.0.0.1:5180 and you're in. Ctrl+C in the terminal stops it.
 
-When you run it this way your data goes in the `data` folder inside the repo instead. That folder is gitignored so you won't accidentally push your collection.
+## Where your stuff goes
 
-### Building the exe yourself
+Your data lives in `server/data/`, which is gitignored, so you can't accidentally push your collection.
+
+## The "proper" way to run it
+
+`npm run dev` is great for messing with the code. If you just want to use it:
 
 ```powershell
-.\tools\build_exe.ps1 -Release
+npm run build
+npm start
 ```
 
-That spits out a standalone `dist\BrickLedger.exe` (the one that goes on the releases page). For a new version, bump the tag in the download link above and the text in `tools\make_download_button.py`, then run that script to redraw the button.
+Then it's all on http://127.0.0.1:5174.
 
-Running it without `-Release` makes a `BrickLedger.exe` in the main folder that just runs whatever code is sitting next to it. That's what I use day to day since it picks up changes without rebuilding. It only needs a rebuild if the tests say a new import is missing, or if the logo or `tools\launcher.py` changes.
+## Pictures
 
-### Tests
+Pictures load as you scroll. The first time a set shows up it grabs the image from Rebrickable, cuts out the white background and saves a small copy. After that it's instant and works offline.
+
+## If something's already using the port
+
+Set a different one before starting:
 
 ```powershell
-python -m unittest discover -s tests -v
+$env:CLIENT_PORT=5181; npm run dev
 ```
+
+There's also `API_PORT` (default 5174) for the backend, and `DATA_DIR` if you want your data somewhere else.
+
+## Poking around the code
+
+- `client/` is the React side. Each page has its own file in `client/src/pages`.
+- `server/` is the Node/Express side. It handles the database, imports, exports and pictures.
+- `shared/` has stuff both sides use, like the form rules and money formatting.
+- `Sets/` is the offline set catalogue, so searching for sets works without internet.
+
+Before committing anything, run `npm run check`. It runs the type checker, the linter, the formatter and all the tests in one go. `npm test` runs just the tests.
 
 ## Credits
 
-Set data and images come from [Rebrickable](https://rebrickable.com). LEGO is a trademark of the LEGO Group, who have nothing to do with this.
+Set data and pictures come from [Rebrickable](https://rebrickable.com). LEGO is a trademark of the LEGO Group, who have nothing to do with this.

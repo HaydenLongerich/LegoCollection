@@ -1,8 +1,7 @@
-# Private local data. Keep only the empty directory markers in Git.
-data/*
-!data/.gitkeep
-exports/*
-!exports/.gitkeep
+# Private local data: the database and image cache live here.
+server/data/
+data/
+exports/
 
 # Databases, live SQLite sidecars, and backups must never enter the repo.
 *.db
@@ -16,7 +15,7 @@ exports/*
 *.sqlite3-wal
 *.bak
 
-# Common BrickLedger / BrickEconomy files may be selected from any folder.
+# BrickLedger / BrickEconomy files may be selected from any folder.
 BrickEconomy-Sets*.csv
 brickledger-collection*.csv
 brickledger-sales*.csv
@@ -24,28 +23,22 @@ brickledger-boxes*.csv
 brickledger-instructions*.csv
 SETSFORSALE*.csv
 Sets for sale*.csv
+*.xlsx
 
 # Local secrets and machine-specific settings.
 .env
 .env.*
 !.env.example
+.claude/
+.agents/
 
-# Python clutter
-__pycache__/
-**/__pycache__/
-*.py[cod]
+# Dependencies and builds.
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+*.exe
 
 # Editor files
 .vscode/
 .idea/
-
-# Built executable and PyInstaller working files (rebuild with tools/build_exe.ps1).
-BrickLedger.exe
-build/
-dist/
-*.spec
-
-# Web app: dependencies, builds, and its private data folder.
-node_modules/
-web/server/data/
-*.tsbuildinfo

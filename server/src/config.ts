@@ -7,7 +7,7 @@ declare const __BUILD_MODE__: 'production' | undefined;
 const defaultMode = typeof __BUILD_MODE__ === 'string' ? __BUILD_MODE__ : 'development';
 
 const serverRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const repoRoot = path.resolve(serverRoot, '..', '..');
+const repoRoot = path.resolve(serverRoot, '..');
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default(defaultMode),

@@ -1,1 +1,0 @@
-"""BrickLedger source package."""
