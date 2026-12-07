@@ -21,7 +21,12 @@ It runs in your browser but everything stays on your computer. No account, no cl
 You only have to do this once.
 
 1. **Install Node.** Grab the LTS version from [nodejs.org](https://nodejs.org) and run the installer with the default options. You need version 22.13 or newer.
-2. **Download BrickLedger.** Click [here to download the ZIP](https://github.com/HaydenLongerich/LegoCollection/archive/refs/heads/main.zip), then unzip it somewhere you'll remember, like your Documents folder.
+2. **Download BrickLedger.** Hit the button, then unzip it somewhere you'll remember, like your Documents folder.
+
+   <a href="https://github.com/HaydenLongerich/LegoCollection/releases/download/v2.0.0/BrickLedger-2.0.0-beta.zip"><img src="assets/download-button.png" alt="Download BrickLedger" width="460"></a>
+
+   Older versions are on the [releases page](https://github.com/HaydenLongerich/LegoCollection/releases).
+
 3. **Open a terminal in that folder.** On Windows, open the unzipped folder, click the address bar, type `powershell` and hit Enter. On a Mac, right click the folder and pick "New Terminal at Folder".
 4. **Install and build it** by pasting this in:
 
